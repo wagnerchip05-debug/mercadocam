@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+    <title>MercadoCam</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary-dark': '#0C1B3A',
+              'surface-dark': 'rgba(255, 255, 255, 0.05)',
+              'text-primary': '#EAF2F9',
+              'text-secondary': 'rgba(234, 242, 249, 0.75)',
+              'accent-start': '#00E5FF',
+              'accent-end': '#00FF88',
+            },
+            borderRadius: {
+              '2xl': '1rem', // Approx 16px
+              '3xl': '1.5rem', // 24px
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+      /* Removed fixed height and overflow to allow natural document flow and scrolling on mobile */
+      
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Hide scrollbar for IE, Edge and Firefox */
+      html, body {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+
+      /* Helper class if needed specifically on elements */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      .no-scrollbar {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+      
+      /* CSS for Premium Plan Cards */
+      .mc-plans-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        width: 100%;
+        color: #EAF2F9; /* text-primary */
+      }
+      @media (min-width: 640px) {
+        .mc-plans-container {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .mc-plan-card {
+        background-color: rgba(255, 255, 255, 0.05); /* surface-dark */
+        border-radius: 1.5rem; /* 3xl */
+        padding: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .mc-plan-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+      .mc-plan-featured {
+        border-color: #00E5FF;
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+      }
+      .mc-plan-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+      }
+      .mc-plan-price {
+        font-size: 1rem;
+        color: rgba(234, 242, 249, 0.75); /* text-secondary */
+        margin-bottom: 1.5rem;
+      }
+      .mc-plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.5rem 0;
+        flex-grow: 1;
+      }
+      .mc-plan-features li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        font-size: 0.9rem;
+      }
+      .mc-plan-features .fa-check {
+        color: #00FF88; /* accent-end */
+        margin-right: 0.75rem;
+      }
+      .mc-plan-button {
+        width: 100%;
+        font-weight: bold;
+        padding: 0.8rem;
+        border-radius: 1rem; /* 2xl */
+        color: #0C1B3A; /* primary-dark */
+        background: linear-gradient(to right, #00E5FF, #00FF88); /* accent-start to accent-end */
+        cursor: pointer;
+        border: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .mc-plan-button:hover {
+        transform: scale(1.03);
+        box-shadow: 0 5px 15px rgba(0, 240, 190, 0.3);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="index.css">
+</head>
+  <body class="bg-primary-dark text-text-primary">
+    <div id="root"></div>
+    <script>
+      // Injeta a API_KEY do Gemini no objeto global process.env para que o SDK possa acessá-la.
+      // Isso simula o comportamento de variáveis de ambiente em um ambiente de desenvolvimento ou produção.
+      window.process = window.process || {};
+      window.process.env = window.process.env || {};
+      window.process.env.API_KEY = window.aistudio.API_KEY; // Assume que aistudio.API_KEY é injetado pelo ambiente
+    </script>
+    <script type="module" src="/subscription.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.MercadoCamPlan) {
+          // Esta chamada irá verificar o status do plano a cada carregamento da página.
+          // Atualmente, o bloqueio está desativado em subscription.js.
+          window.MercadoCamPlan.requireActivePlan();
+        }
+      });
+    </script>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+import { ProductKey } from './productFamilyRules';
+
+export const PRODUCE_AVG_WEIGHTS_KG: Partial<Record<ProductKey, number>> = {
+  "ABACATE_KG": 0.450,
+  "BANANA_NANICA_KG": 0.115,
+  "BANANA_PRATA_KG": 0.110,
+  "BANANA_DA_TERRA_KG": 0.250,
+  "BATATA_DOCE_KG": 0.292,
+  "BATATA_INGLESA_KG": 0.169,
+  "CEBOLA_BRANCA_KG": 0.221,
+  "CEBOLA_ROXA_KG": 0.200,
+  "CENOURA_KG": 0.120,
+  "MANDIOCA_KG": 0.800,
+  "MANGA_TOMMY_KG": 0.485,
+  "PERA_KG": 0.180,
+  "PIMENTAO_VERDE_KG": 0.200,
+  "PIMENTAO_VERMELHO_KG": 0.220,
+  "TOMATE_SALADA_KG": 0.247,
+  "TOMATE_ITALIANO_KG": 0.090,
+  "TANGERINA_PONKAN_KG": 0.150,
+};

@@ -1,0 +1,8 @@
+{
+  "name": "MercadoCam",
+  "description": "Um aplicativo web para ajudar os usuários a acompanhar seus gastos de supermercado, fotografando etiquetas de preço e carrinhos de compras, calculando totais automaticamente.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

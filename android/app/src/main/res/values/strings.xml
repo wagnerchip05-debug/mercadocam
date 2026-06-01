@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MercadoCam</string>
+    <string name="title_activity_main">MercadoCam</string>
+    <string name="package_name">com.mercadocam.app</string>
+    <string name="custom_url_scheme">com.mercadocam.app</string>
+</resources>

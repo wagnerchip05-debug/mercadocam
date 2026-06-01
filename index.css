@@ -1,0 +1,29 @@
+/* =========================
+   FIX WebView / Capacitor
+   ========================= */
+
+/* Base */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Evita bug de viewport no Android */
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+/* Impede Android WebView de aumentar fonte */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Box model consistente */
+* {
+  box-sizing: border-box;
+}
